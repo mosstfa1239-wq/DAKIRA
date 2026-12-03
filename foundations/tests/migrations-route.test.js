@@ -6,11 +6,11 @@ const request = require('supertest');
 
 const app = require('../../app');
 
-test('Migration endpoint stays hidden without a secret', async () => {
+test('Temporary migration endpoint is removed', async () => {
   const response = await request(app)
     .post('/api/internal/migrations/run');
 
   assert.equal(response.status, 404);
   assert.equal(response.body.success, false);
-  assert.equal(response.body.error, 'NOT_FOUND');
+  assert.equal(response.body.error.code, 'NOT_FOUND');
 });

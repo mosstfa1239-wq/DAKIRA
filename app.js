@@ -9,7 +9,6 @@ const rateLimit = require('express-rate-limit');
 const config = require('./foundations/shared/config');
 const healthRoutes = require('./operations/administration/health.routes');
 const databaseRoutes = require('./operations/administration/database.routes');
-const migrationRoutes = require('./operations/administration/migrations.routes');
 
 const app = express();
 
@@ -40,7 +39,6 @@ app.use('/api', rateLimit({
 
 app.use('/api', healthRoutes);
 app.use('/api', databaseRoutes);
-app.use('/api/internal', migrationRoutes);
 
 app.use(express.static(path.join(__dirname, 'public'), {
   index: false
