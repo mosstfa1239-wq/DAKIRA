@@ -14,7 +14,9 @@ const envSchema = z.object({
     .max(65535)
     .default(3000),
 
-  CORS_ORIGINS: z.string().default('')
+  CORS_ORIGINS: z.string().default(''),
+
+  DATABASE_URL: z.string().url().optional()
 });
 
 const parsed = envSchema.safeParse(process.env);

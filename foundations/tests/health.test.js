@@ -23,3 +23,13 @@ test('Unknown API route returns a structured 404', async () => {
   assert.equal(response.body.success, false);
   assert.equal(response.body.error.code, 'NOT_FOUND');
 });
+
+test('Database health endpoint reports missing configuration safely', async () => {
+  const response = await request(app).get('/api/database/health');
+
+  assert.equal(response.status, 503);
+  assert.equal(response.body.success, false);
+  assert.equal(response.body.service, 'DAKIRA PostgreSQL');
+  assert.equal(response.body.status, 'not_configured');
+  assert.equal(response.body.error, 'DATABASE_NOT_CONFIGURED');
+});
